@@ -5,48 +5,72 @@ import { usarAutenticacao } from "../lib/autenticacao";
 export default function Painel() {
   const { utilizador } = usarAutenticacao();
 
+  const cards = [
+    {
+      to: "/documentos",
+      titulo: "Carregar documento",
+      descricao: "Envia PDF ou DOCX para extração de texto e análise.",
+      emoji: "📄",
+    },
+    {
+      to: "/corretor",
+      titulo: "Corrigir texto",
+      descricao: "Cola ou escreve texto para correção gramatical em PT/EN.",
+      emoji: "✍️",
+    },
+    {
+      to: "/analises",
+      titulo: "Ver análises",
+      descricao: "Histórico de análises estruturais de TCC.",
+      emoji: "🔬",
+    },
+    {
+      to: "/relatorios",
+      titulo: "Relatórios",
+      descricao: "Consulta todos os teus relatórios gerados.",
+      emoji: "📊",
+    },
+  ];
+
   return (
     <Layout>
-      <h1 className="text-2xl font-bold">Painel</h1>
-      <p className="text-slate-500 mb-6">Bem-vindo(a), {utilizador?.nome_completo}</p>
-
-      <div className="flex items-center justify-between mb-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4">
-          <div>
-            <p className="text-xs text-slate-500">Créditos</p>
-            <p className="text-2xl font-bold">{utilizador?.creditos ?? 0}</p>
-          </div>
-          <Link
-            to="/planos"
-            className="bg-green-600 text-white text-sm px-3 py-2 rounded-lg hover:bg-green-700"
-          >
-            Comprar créditos
-          </Link>
-        </div>
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-brand-900">Painel</h1>
+        <p className="text-slate-500 mt-1">
+          Bem-vindo(a), <span className="text-sidebar font-medium">{utilizador?.nome_completo}</span>
+        </p>
       </div>
 
+      {/* Créditos */}
+      <div className="bg-gradient-to-r from-sidebar to-sidebar-light rounded-2xl p-5 flex items-center justify-between mb-8 shadow-sm">
+        <div>
+          <p className="text-brand-200 text-xs uppercase tracking-widest font-medium mb-1">Créditos disponíveis</p>
+          <p className="text-white text-3xl font-extrabold">{utilizador?.creditos ?? 0}</p>
+        </div>
+        <Link
+          to="/planos"
+          className="bg-accent hover:bg-accent-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors shadow"
+        >
+          Comprar créditos
+        </Link>
+      </div>
+
+      {/* Cards de acção */}
       <div className="grid sm:grid-cols-2 gap-4">
-        <Link to="/documentos" className="bg-white border border-slate-200 rounded-xl p-6 hover:border-slate-400 transition" >
-          <h2 className="font-semibold text-slate-800">Carregar documento</h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Envia PDF ou DOCX para extração de texto e análise.
-          </p>
-        </Link>
-        <Link to="/corretor" className="bg-white border border-slate-200 rounded-xl p-6 hover:border-slate-400 transition" >
-          <h2 className="font-semibold text-slate-800">Corrigir texto</h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Cola ou escreve texto para correção gramatical em PT/EN.
-          </p>
-        </Link>
-        <Link to="/analises" className="bg-white border border-slate-200 rounded-xl p-6 hover:border-slate-400 transition" >
-          <h2 className="font-semibold text-slate-800">Ver análises</h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Histórico de análises estruturais de TCC.
-          </p>
-        </Link>
+        {cards.map((c) => (
+          <Link
+            key={c.to}
+            to={c.to}
+            className="bg-white border border-brand-100 rounded-2xl p-6 hover:border-accent hover:shadow-md transition-all group"
+          >
+            <div className="text-2xl mb-3">{c.emoji}</div>
+            <h2 className="font-semibold text-sidebar group-hover:text-accent transition-colors">
+              {c.titulo}
+            </h2>
+            <p className="text-sm text-slate-500 mt-1">{c.descricao}</p>
+          </Link>
+        ))}
       </div>
     </Layout>
   );
 }
-
-
